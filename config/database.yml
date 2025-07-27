@@ -18,11 +18,19 @@ default: &default
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: 127.0.0.1
+  user: my_user
+  password: my_password
 
 
 development:
-  <<: *default
-  database: debug_duckdb_with_solid_queue_development
+  primary:
+    <<: *default
+    database: debug_duckdb_with_solid_queue_development
+  queue:
+    <<: *default
+    database: debug_duckdb_with_solid_queue_development_queue
+    migrations_paths: db/queue_migrate
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
